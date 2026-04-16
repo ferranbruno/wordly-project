@@ -44,6 +44,8 @@ function fetchWord(word) {
 function displayResult(data) {
     const word = data[0].word;
     const phonetic = data[0].phonetic || "Not Available"
+    const audioSrc =
+    data[0].phonetics.find(p => p.audio)?.audio || "";
     const partOfSpeech = data[0].meanings[0].partOfSpeech;
     const definition =
    data[0].meanings[0].definitions[0].definition || "No definition available"
@@ -59,7 +61,7 @@ function displayResult(data) {
     <p><strong>Synonyms:</strong>
        ${synonyms.length ? synonyms.join(", ") : "None"}</p>
      </div>
-      
+      ${audioSrc ? `<button onclick="playAudio('${audioSrc}')">Listen to Pronunciation</button>` : ""}
       <button onclick="saveWord('${word}')">Save word</button>`;
 }
 
@@ -123,6 +125,11 @@ function removeWord(index) {
     JSON.stringify(words));
 
     loadSavedWords();
+}
+
+function playAudio(src) {
+    const audio = new Audio(src);
+    audio.play();
 }
 
 
