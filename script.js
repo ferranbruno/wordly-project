@@ -45,7 +45,7 @@ function displayResult(data) {
     const word = data[0].word;
     const phonetic = data[0].phonetic || "Not Available"
     const audioSrc =
-    data[0].phonetics.find(p => p.audio)?.audio || "";
+     data[0].phonetics.find(p => p.audio)?.audio || "";
     const partOfSpeech = data[0].meanings[0].partOfSpeech;
     const definition =
    data[0].meanings[0].definitions[0].definition || "No definition available"
