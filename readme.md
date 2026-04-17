@@ -1,3 +1,4 @@
+
  Wordly Dictionary
 
  Overview
@@ -63,3 +64,10 @@ Notes
 
 * Some words may not have pronunciation audio
 * Requires internet connection to fetch data
+
+.This is my first simple dictionary web page which allow the user to search for any english word.
+
+.The user will be able to get the word's definition as well as the part of speech,pronunciation and its synonyms if available.
+
+.The user will also be able to save a word for future reference.
+>>>>>>> 9aeaba83b035b3057ac5d913924cb6fd485c2a56
